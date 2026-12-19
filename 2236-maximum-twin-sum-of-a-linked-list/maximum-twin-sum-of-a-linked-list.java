@@ -10,30 +10,36 @@
  */
 class Solution {
     public int pairSum(ListNode head) {
-        
-        int n=0;
-        ListNode temp=head;
+       
+         ListNode temp=head;
+        ListNode slow=head;
+         ListNode fast=head;
+         ListNode adr=head;
+   while( fast!= null&& fast.next != null){
+    temp=slow;
 
-        while(temp!=null){
-            temp=temp.next;
-            n++;
-        }
-        int[] arr=new int[n];
-        temp=head;
-        for(int i=0;i<n;i++){
-            arr[i]=temp.val;
-            temp=temp.next;
-        }
+    slow=slow.next;
+    fast=fast.next.next;
+   }
 
-        int maxsum=0;
+    ListNode curr=slow; 
+    temp.next=null;
+             ListNode forw=null;
+             ListNode pre=null;
+             while(curr!=null){
+                 forw=curr.next;
+                 curr.next=pre;
+                 pre=curr;
+                 curr=forw;
 
-        for(int i=0;i<n;i++){
-            if (i >= 0 && i <= (n / 2) - 1){
-                maxsum=Math.max(maxsum,arr[n-1-i]+arr[i]);
-
-            }
-        }
-    return maxsum;
+             }
+             ListNode i=head;
+             ListNode j=pre;
+             int maxsum=0;
+             while(i!=null && j!=null){
+                maxsum=Math.max(maxsum,i.val+j.val);
+                i=i.next; j=j.next;
+             }
+             return maxsum;
     }
 }
-
