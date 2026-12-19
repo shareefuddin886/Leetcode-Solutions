@@ -13,17 +13,16 @@ class Solution {
        
          ListNode temp=head;
         ListNode slow=head;
-         ListNode fast=head;
-         ListNode adr=head;
+         ListNode fast=head.next;
+         
    while( fast!= null&& fast.next != null){
-    temp=slow;
 
     slow=slow.next;
     fast=fast.next.next;
    }
 
-    ListNode curr=slow; 
-    temp.next=null;
+    ListNode curr=slow.next; 
+    slow.next=null;
              ListNode forw=null;
              ListNode pre=null;
              while(curr!=null){
