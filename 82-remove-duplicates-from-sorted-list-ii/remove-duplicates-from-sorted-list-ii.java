@@ -10,35 +10,25 @@
  */
 class Solution {
     public ListNode deleteDuplicates(ListNode head) {
-        if(head==null || head.next==null) return head;
-        HashSet<Integer> set = new HashSet<>();
-        ListNode i = head;
-        ListNode j = head.next;
-        while (j != null) {
-            if (i.val == j.val) {
-                set.add(i.val);
-                i = i.next;
-                j = j.next;
-            } else {
-                i = i.next;
-                j = j.next;
+        if (head == null || head.next == null) return head;
+        ListNode dummy=new ListNode(-1);
+        ListNode prev=dummy;
+        dummy.next=head;
+        ListNode curr=head;
+        while(curr!=null && curr.next!=null){
+            if(curr.val==curr.next.val){
+                while(curr.next!=null && curr.val==curr.next.val){
+                    curr=curr.next;
+                }
+                prev.next=curr.next;
             }
-        }
-        ListNode dummy = new ListNode(-1);
-        ListNode temp = dummy;
-
-        ListNode curr = head;
-        while (curr != null) {
-            if (!set.contains(curr.val)) {
-
-                temp .next= curr;
-                temp=curr;
-                curr = curr.next;
+            else{
+                prev=curr;
             }
-            else curr = curr.next;
+            curr=curr.next;
         }
-        temp.next=null;
         return dummy.next;
+       
+    
     }
-
 }
