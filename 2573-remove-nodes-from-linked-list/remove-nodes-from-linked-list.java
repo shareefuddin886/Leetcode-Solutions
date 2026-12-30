@@ -9,40 +9,35 @@
  * }
  */
 class Solution {
-    public ListNode reverse(ListNode head){
-        ListNode curr=head;
-        ListNode prev=null;
-        ListNode fast=null;
-        while(curr!=null){
-            fast=curr.next;
-            curr.next=prev;
-            prev=curr;
-            curr=fast;
-        }
-        return prev;
-    }
     public ListNode removeNodes(ListNode head) {
-        
-        ListNode prev=reverse(head);
-
-        ListNode dummy=new ListNode(-1);
-        ListNode temp=dummy;
-        int data=prev.val;
-        while(prev!=null){
-            if(prev.val>=data){
-                data=prev.val;
-                temp.next=prev;
-                temp=prev;
-                prev=prev.next;
+        Stack<Integer> stk=new Stack<>();
+        ListNode temp=head;
+        while(temp!=null){
+            if(stk.isEmpty()){
+                stk.push(temp.val);
+                temp=temp.next;
+            }
+            else if(temp.val<=stk.peek()){
+                stk.push(temp.val);
+                temp=temp.next;
             }
             else{
-                prev=prev.next;
+                stk.pop();
             }
         }
-        temp.next=null;
-         head=reverse(dummy.next);
+            int ele=stk.pop();
+            ListNode newnode=new ListNode(ele);
+            head=newnode;
+        while(!stk.isEmpty()){
+              ele=stk.pop();
+            ListNode nn=new ListNode(ele);
+           nn.next=head;
+           head=nn;
         
-        return head;
 
+           
+        }
+        return head;
+        
     }
 }
